@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512" height="512" viewBox="0 0 512 512"
+     role="img" aria-labelledby="title desc">
+  <title id="title">DATEWISE calendar icon with cream circular background</title>
+  <desc id="desc">A minimalist black outlined calendar centered on a warm cream circle.</desc>
+
+  <!-- Circular background in the same warm cream tone as the reference -->
+  <circle cx="256" cy="256" r="246" fill="#F2F0E7"/>
+
+  <!-- Calendar -->
+  <g fill="none" stroke="#171715" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="105" y="112" width="302" height="300" rx="21" stroke-width="5"/>
+    <path d="M107.5 184 H404.5" stroke-width="5"/>
+    <rect x="172" y="82" width="34" height="75" rx="16" stroke-width="5"/>
+    <rect x="306" y="82" width="34" height="75" rx="16" stroke-width="5"/>
+
+    <!-- 4 columns × 3 rows of date squares -->
+    <g stroke-width="4">
+      <rect x="133" y="211" width="54" height="54"/>
+      <rect x="205" y="211" width="54" height="54"/>
+      <rect x="277" y="211" width="54" height="54"/>
+      <rect x="349" y="211" width="54" height="54"/>
+
+      <rect x="133" y="282" width="54" height="54"/>
+      <rect x="205" y="282" width="54" height="54"/>
+      <rect x="277" y="282" width="54" height="54"/>
+      <rect x="349" y="282" width="54" height="54"/>
+
+      <rect x="133" y="353" width="54" height="36"/>
+      <rect x="205" y="353" width="54" height="36"/>
+      <rect x="277" y="353" width="54" height="36"/>
+      <rect x="349" y="353" width="54" height="36"/>
+    </g>
+  </g>
+</svg>

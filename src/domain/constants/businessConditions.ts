@@ -1,0 +1,95 @@
+import type { Condition } from "@/domain/types/condition";
+
+export const BUSINESS_CONDITIONS: Condition[] = [
+  {
+    id: "business-finance",
+    name: "Finance",
+    clause: "Cl 8.1",
+    defaultDays: 10,
+    defaultUnit: "wd",
+    mode: "business",
+    type: "standard",
+    hint: "Purchaser obtaining satisfactory finance approval for business acquisition.",
+  },
+  {
+    id: "business-due-diligence",
+    name: "Due Diligence",
+    clause: "Cl 8.2",
+    defaultDays: 10,
+    defaultUnit: "wd",
+    mode: "business",
+    type: "standard",
+    hint: "Purchaser completing satisfactory due diligence investigations.",
+  },
+  {
+    id: "business-lease-approval",
+    name: "Lease Approval",
+    clause: "Cl 8.3",
+    defaultDays: 5,
+    defaultUnit: "wd",
+    mode: "business",
+    type: "standard",
+    noticeChain: {
+      title: "Lease Approval Notice Chain",
+      description:
+        "May require landlord review, assignment approval, or new lease documentation.",
+    },
+    hint: "Approval of lease terms or assignment documentation.",
+  },
+  {
+    id: "business-landlord-consent",
+    name: "Landlord Consent",
+    clause: "Cl 8.4",
+    defaultDays: 15,
+    defaultUnit: "wd",
+    mode: "business",
+    type: "standard",
+    hint: "Landlord approval for assignment or transfer of lease.",
+  },
+  {
+    id: "business-stocktake",
+    name: "Stocktake",
+    clause: "Cl 5.2",
+    defaultDays: 2,
+    defaultUnit: "wd",
+    mode: "business",
+    type: "special",
+    hint: "Stock valuation and verification prior to settlement.",
+  },
+  {
+    id: "business-lawyer-approval",
+    name: "Lawyer Approval",
+    clause: "Special Condition",
+    defaultDays: 5,
+    defaultUnit: "wd",
+    mode: "business",
+    type: "special",
+    hint: "Approval by purchaser's solicitor or legal adviser.",
+  },
+  {
+    id: "business-finance-custom",
+    name: "Custom Finance Condition",
+    clause: "Custom",
+    defaultDays: 10,
+    defaultUnit: "wd",
+    mode: "business",
+    type: "custom",
+    custom: true,
+    hint: "Customisable finance-related condition.",
+  },
+  {
+    id: "business-custom-condition",
+    name: "Custom Business Condition",
+    clause: "Custom",
+    defaultDays: 10,
+    defaultUnit: "wd",
+    mode: "business",
+    type: "custom",
+    custom: true,
+    hint: "Create your own custom business sale condition.",
+  },
+];
+
+export const BUSINESS_CONDITION_IDS = BUSINESS_CONDITIONS.map(
+  (condition) => condition.id
+);

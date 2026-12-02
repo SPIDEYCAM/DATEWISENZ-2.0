@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="540" viewBox="0 0 512 540" role="img" aria-labelledby="title desc">
+  <title id="title">DATEWISE calendar icon</title>
+  <desc id="desc">Minimal black outlined calendar with two binding tabs and twelve empty date squares, on a transparent background.</desc>
+  <g fill="none" stroke="#171715" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="64" y="94" width="384" height="384" rx="24" stroke-width="5"/>
+    <path d="M66.5 184 H445.5" stroke-width="5"/>
+    <rect x="150" y="58" width="40" height="91" rx="18" stroke-width="5"/>
+    <rect x="322" y="58" width="40" height="91" rx="18" stroke-width="5"/>
+    <g stroke-width="4">
+      <rect x="94" y="216" width="62" height="62"/>
+      <rect x="184" y="216" width="62" height="62"/>
+      <rect x="274" y="216" width="62" height="62"/>
+      <rect x="364" y="216" width="62" height="62"/>
+      <rect x="94" y="298" width="62" height="62"/>
+      <rect x="184" y="298" width="62" height="62"/>
+      <rect x="274" y="298" width="62" height="62"/>
+      <rect x="364" y="298" width="62" height="62"/>
+      <rect x="94" y="380" width="62" height="62"/>
+      <rect x="184" y="380" width="62" height="62"/>
+      <rect x="274" y="380" width="62" height="62"/>
+      <rect x="364" y="380" width="62" height="62"/>
+    </g>
+  </g>
+</svg>
