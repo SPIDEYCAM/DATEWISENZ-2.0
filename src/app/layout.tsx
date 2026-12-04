@@ -41,10 +41,6 @@ export const metadata: Metadata = {
   },
   description:
     "Professional New Zealand property and business sale agreement date calculator for legal, settlement, and condition planning.",
-  icons: {
-    icon: "/images/datewise-calendar-round-cream.svg",
-    shortcut: "/images/datewise-calendar-round-cream.svg",
-  },
 };
 
 export default function RootLayout({
