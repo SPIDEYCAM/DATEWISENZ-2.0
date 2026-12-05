@@ -7,6 +7,7 @@ import {
   Playfair_Display,
 } from "next/font/google";
 import { AppShell, Navbar } from "@/components/layout";
+import { CalculatorProvider } from "@/state";
 import "./globals.css";
 
 const geist = Geist({
@@ -60,8 +61,10 @@ export default function RootLayout({
             __html: `(function(){try{if(localStorage.getItem("datewise-theme")==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`,
           }}
         />
-        <Navbar />
-        <AppShell>{children}</AppShell>
+        <CalculatorProvider>
+          <Navbar />
+          <AppShell>{children}</AppShell>
+        </CalculatorProvider>
       </body>
     </html>
   );

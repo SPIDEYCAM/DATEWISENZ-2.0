@@ -16,6 +16,9 @@ interface CalendarGridProps {
   month: number;
   cells: CalendarCell[];
   eventsByDate: Map<string, CalendarEvent[]>;
+  holidayDates?: Set<string>;
+  rangeStartKey?: string | null;
+  rangeEndKey?: string | null;
   selectedDateKey: string | null;
   onPrevMonth: () => void;
   onNextMonth: () => void;
@@ -28,6 +31,9 @@ export function CalendarGrid({
   month,
   cells,
   eventsByDate,
+  holidayDates,
+  rangeStartKey,
+  rangeEndKey,
   selectedDateKey,
   onPrevMonth,
   onNextMonth,
@@ -118,16 +124,25 @@ export function CalendarGrid({
         ))}
       </div>
 
-      <div className="grid grid-cols-7 gap-1">
-        {cells.map((cell) => (
-          <CalendarDay
-            key={cell.dateKey}
-            cell={cell}
-            events={eventsByDate.get(cell.dateKey) ?? []}
-            isSelected={selectedDateKey === cell.dateKey}
-            onSelect={onSelectDate}
-          />
-        ))}
+      <div className="grid grid-cols-7 gap-[3px]">
+        {cells.map((cell) => {
+          const isInRange =
+            Boolean(rangeStartKey && rangeEndKey) &&
+            cell.dateKey >= rangeStartKey! &&
+            cell.dateKey <= rangeEndKey!;
+
+          return (
+            <CalendarDay
+              key={cell.dateKey}
+              cell={cell}
+              events={eventsByDate.get(cell.dateKey) ?? []}
+              isSelected={selectedDateKey === cell.dateKey}
+              isHoliday={holidayDates?.has(cell.dateKey) ?? false}
+              isInRange={isInRange}
+              onSelect={onSelectDate}
+            />
+          );
+        })}
       </div>
     </div>
   );

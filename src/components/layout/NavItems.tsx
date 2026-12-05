@@ -7,6 +7,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const NAV_ITEMS = [
   { label: "Calculator", href: "/" },
+  { label: "Calendar", href: "/calendar" },
   { label: "About", href: "/about" },
 ] as const;
 

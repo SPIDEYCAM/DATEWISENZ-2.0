@@ -7,7 +7,7 @@ export function CalendarHeader() {
         <CalendarDays className="size-5" />
       </div>
       <div className="flex flex-col gap-0.5">
-        <h2 className="text-base font-semibold tracking-tight text-foreground">
+        <h2 className="font-playfair text-lg font-normal tracking-tight text-foreground">
           Calendar
         </h2>
         <p className="text-xs leading-relaxed text-muted-foreground">

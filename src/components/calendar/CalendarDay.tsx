@@ -1,3 +1,4 @@
+import { isWeekend } from "@/domain/calculator/dateFormatting";
 import { cn } from "@/lib/utils";
 import type { CalendarCell, CalendarEvent, CalendarEventCategory } from "./calendarTypes";
 
@@ -5,6 +6,8 @@ interface CalendarDayProps {
   cell: CalendarCell;
   events: CalendarEvent[];
   isSelected: boolean;
+  isHoliday?: boolean;
+  isInRange?: boolean;
   onSelect: (date: Date) => void;
 }
 
@@ -18,13 +21,20 @@ export function CalendarDay({
   cell,
   events,
   isSelected,
+  isHoliday = false,
+  isInRange = false,
   onSelect,
 }: CalendarDayProps) {
   const uniqueCategories = Array.from(
     new Set(events.map((event) => event.category))
   ).slice(0, 3);
 
+  const hasAgreement = events.some((event) => event.category === "agreement");
   const hasSettlement = events.some((event) => event.category === "settlement");
+  const weekend = isWeekend(cell.date);
+  const isOff = cell.isCurrentMonth && weekend && !isHoliday;
+  const isActiveWorkingDay =
+    cell.isCurrentMonth && isInRange && !weekend && !isHoliday;
 
   const eventSummary =
     events.length > 0
@@ -37,34 +47,74 @@ export function CalendarDay({
       onClick={() => onSelect(cell.date)}
       aria-label={`${cell.dateKey}${eventSummary}`}
       aria-pressed={isSelected}
+      style={
+        !isSelected && !hasSettlement && !hasAgreement && isHoliday && cell.isCurrentMonth
+          ? {
+              backgroundImage:
+                "repeating-linear-gradient(135deg, var(--primary) 0 2px, transparent 2px 6px)",
+            }
+          : undefined
+      }
       className={cn(
-        "group relative flex h-10 w-full cursor-pointer flex-col items-center justify-center rounded-xl text-xs transition-all duration-150",
+        "group relative flex h-11 w-full cursor-pointer flex-col items-center justify-end pb-1.5 text-[11px] transition-all duration-150",
         cell.isCurrentMonth
-          ? "text-foreground hover:bg-surface"
-          : "text-muted-foreground/40 hover:bg-surface/50",
+          ? "bg-foreground/[0.08] text-foreground hover:bg-foreground/[0.14]"
+          : "bg-transparent text-muted-foreground/35 hover:bg-surface/40",
+        isOff &&
+          !isSelected &&
+          "bg-transparent text-muted-foreground shadow-[inset_0_-1px_0_currentColor] hover:bg-surface/40",
+        isActiveWorkingDay &&
+          !isSelected &&
+          !hasSettlement &&
+          !hasAgreement &&
+          "bg-foreground text-background hover:bg-foreground/90",
+        hasAgreement &&
+          !isSelected &&
+          "bg-primary font-semibold text-primary-foreground",
+        hasSettlement &&
+          !isSelected &&
+          "bg-violet-600 font-semibold text-white dark:bg-violet-400 dark:text-[#141715]",
         cell.isToday &&
           !isSelected &&
-          "bg-surface font-semibold text-primary hover:bg-muted",
+          !hasAgreement &&
+          !hasSettlement &&
+          !isActiveWorkingDay &&
+          "bg-foreground/20 font-semibold text-foreground",
         isSelected &&
           (hasSettlement
-            ? "bg-violet-600 font-semibold text-white shadow-sm hover:bg-violet-600/90 dark:bg-violet-400 dark:text-[#141715] dark:hover:bg-violet-400/90"
-            : "bg-primary font-semibold text-primary-foreground shadow-sm hover:bg-primary/90")
+            ? "bg-violet-600 font-semibold text-white shadow-sm ring-1 ring-violet-600 dark:bg-violet-400 dark:text-[#141715] dark:ring-violet-400"
+            : "bg-primary font-semibold text-primary-foreground shadow-sm ring-1 ring-primary")
       )}
     >
-      <span className="leading-none tabular-nums">{cell.dayNumber}</span>
+      <span
+        className={cn(
+          "leading-none tabular-nums",
+          (hasSettlement || hasAgreement || isSelected) && "text-sm font-semibold",
+          !isSelected &&
+            !hasSettlement &&
+            !hasAgreement &&
+            isHoliday &&
+            cell.isCurrentMonth &&
+            "bg-card px-1 text-foreground"
+        )}
+      >
+        {cell.dayNumber}
+      </span>
 
-      <span className="mt-1 flex h-1.5 items-center gap-0.5">
+      <span className="mt-1 flex h-1 items-center gap-0.5">
         {uniqueCategories.map((category) => (
           <span
             key={category}
             aria-hidden="true"
             className={cn(
               "size-1 rounded-full",
-              isSelected
+              isSelected || hasSettlement || hasAgreement
                 ? hasSettlement
                   ? "bg-white/85 dark:bg-[#141715]/80"
                   : "bg-primary-foreground/85"
-                : DOT_CLASSES[category]
+                : isActiveWorkingDay
+                  ? "bg-background/80"
+                  : DOT_CLASSES[category]
             )}
           />
         ))}

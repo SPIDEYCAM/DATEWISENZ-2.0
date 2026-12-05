@@ -23,7 +23,7 @@ interface UpdateConditionPayload {
   baseDate?: ConditionBaseDate;
 }
 
-export function useCalculator(initialMode: CalculationMode = "property") {
+export function useCalculatorState(initialMode: CalculationMode = "property") {
   const [input, setInput] = useState<CalculatorInput>(
     createEmptyCalculator(initialMode)
   );

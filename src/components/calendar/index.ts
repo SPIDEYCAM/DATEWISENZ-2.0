@@ -1,4 +1,5 @@
 export { CalendarPanel } from "./CalendarPanel";
+export { WorkingDayStrip } from "./WorkingDayStrip";
 export { CalendarHeader } from "./CalendarHeader";
 export { CalendarGrid } from "./CalendarGrid";
 export { CalendarDay } from "./CalendarDay";

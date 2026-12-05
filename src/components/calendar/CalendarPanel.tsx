@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { fmt, shortDate } from "@/domain/calculator/dateFormatting";
+import { getNZPublicHolidays } from "@/domain/calculator/holidays";
 import type { CalculationMode } from "@/domain/types/calculator";
 import type { CalculationOutput } from "@/domain/types/result";
 import { CalendarGrid } from "./CalendarGrid";
@@ -64,6 +65,16 @@ export function CalendarPanel({
     [view.year, view.month, todayKey]
   );
 
+  const holidayDates = useMemo(() => {
+    const map = getNZPublicHolidays(view.year);
+    return new Set(map.keys());
+  }, [view.year]);
+
+  const settlementEvent = events.find((e) => e.category === "settlement");
+  const rangeEndKey =
+    settlementEvent?.dateKey ??
+    (events.length > 0 ? events[events.length - 1].dateKey : null);
+
   const selectedEvents = selectedDateKey
     ? eventsByDate.get(selectedDateKey) ?? []
     : [];
@@ -116,6 +127,9 @@ export function CalendarPanel({
           month={view.month}
           cells={cells}
           eventsByDate={eventsByDate}
+          holidayDates={holidayDates}
+          rangeStartKey={agreementDateKey}
+          rangeEndKey={rangeEndKey}
           selectedDateKey={selectedDateKey}
           onPrevMonth={handlePrevMonth}
           onNextMonth={handleNextMonth}
