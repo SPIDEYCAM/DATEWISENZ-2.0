@@ -101,6 +101,15 @@ export function WorkingDayStrip() {
   const activeWorkingDays = activeMilestone?.workingDays ?? customDays;
   const activeIsLIM = activeMilestone?.isLIM ?? false;
 
+  const settlementResult = useMemo(
+    () => output?.results?.find((r) => r.type === "settlement") ?? null,
+    [output]
+  );
+
+  const settlementDateKey = settlementResult
+    ? fmt(settlementResult.date)
+    : null;
+
   const detectedRegion = useMemo(
     () => getDetectedRegion(address, activeStartDate.getFullYear()),
     [address, activeStartDate]
@@ -162,6 +171,7 @@ export function WorkingDayStrip() {
     return Array.from({ length: totalCalendarDays + 1 }, (_, index) => {
       const date = addDays(activeStartDate, index);
       const dateMs = normalizeDate(date).getTime();
+      const key = fmt(date);
       const dayNumber = date.getDate();
       const weekend = isWeekend(date);
       const holidayName = index > 0 ? getHolidayName(date) : null;
@@ -169,19 +179,21 @@ export function WorkingDayStrip() {
       const isHoliday = index > 0 && Boolean(holidayName);
       const isIn = dateMs <= endMs;
       const isEnd = dateMs === endMs;
+      const isSettlement = Boolean(settlementDateKey && key === settlementDateKey);
 
       return {
-        key: fmt(date),
+        key,
         dayNumber,
         monthLabel: index === 0 || dayNumber === 1 ? SHORT_MONTH.format(date) : null,
         isIn,
         isOff,
         isHoliday,
         isEnd,
-        title: `${displayDate(date)}${holidayName ? ` — ${holidayName}` : ""}`,
+        isSettlement,
+        title: `${displayDate(date)}${holidayName ? ` — ${holidayName}` : ""}${isSettlement ? " — Settlement Date" : ""}`,
       };
     });
-  }, [activeStartDate, maxCalculation.resultDate, calculation.resultDate, address, activeIsLIM]);
+  }, [activeStartDate, maxCalculation.resultDate, calculation.resultDate, address, activeIsLIM, settlementDateKey]);
 
   const skippedSummary = useMemo(() => {
     let weekends = 0;
@@ -222,11 +234,18 @@ export function WorkingDayStrip() {
           <span>Back to Calculator</span>
         </Link>
 
-        {detectedRegion && (
-          <span className="rounded-lg bg-surface px-3 py-1 text-xs font-medium text-foreground">
-            Region: {detectedRegion.name}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {settlementResult && (
+            <span className="rounded-lg bg-violet-600 px-3 py-1 text-xs font-medium text-white dark:bg-violet-400 dark:text-[#141715]">
+              Settlement: {settlementResult.displayDate}
+            </span>
+          )}
+          {detectedRegion && (
+            <span className="rounded-lg bg-surface px-3 py-1 text-xs font-medium text-foreground">
+              Region: {detectedRegion.name}
+            </span>
+          )}
+        </div>
       </div>
 
       {milestones.length > 0 && (
@@ -293,7 +312,8 @@ export function WorkingDayStrip() {
                   cell.isHoliday && "is-holiday",
                   cell.isOff && "is-off",
                   cell.isIn && "is-in",
-                  cell.isEnd && "is-end"
+                  cell.isEnd && "is-end",
+                  cell.isSettlement && "is-settlement"
                 )}
               >
                 <b>{cell.dayNumber}</b>
@@ -340,6 +360,13 @@ export function WorkingDayStrip() {
             className="inline-block size-3 bg-primary"
           />
           <span>Target Date</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="inline-block size-3 bg-violet-600 dark:bg-violet-400"
+          />
+          <span>Settlement Date</span>
         </div>
       </div>
     </div>

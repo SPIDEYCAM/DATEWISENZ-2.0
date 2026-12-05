@@ -147,3 +147,19 @@
 .days__strip li.is-end b {
   font-size: 18px;
 }
+
+.days__strip li.is-settlement {
+  flex-grow: 2.6;
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.dark .days__strip li.is-settlement {
+  background: #a78bfa;
+  color: #141715;
+}
+
+.days__strip li.is-settlement b {
+  font-size: 18px;
+  font-weight: 600;
+}
