@@ -4,7 +4,6 @@ import { BriefcaseBusiness, Landmark } from "lucide-react";
 import type {
   CalculationMode,
   RestraintUnit,
-  SettlementCalculationType,
 } from "@/domain/types/calculator";
 import {
   Badge,
@@ -21,9 +20,6 @@ import { cn } from "@/lib/utils";
 
 interface SettlementSectionProps {
   mode: CalculationMode;
-  settlementEnabled: boolean;
-  settlementValue: number;
-  settlementType: SettlementCalculationType;
   preSettlementEnabled?: boolean;
   preSettlementValue?: number;
   restraintEnabled?: boolean;
@@ -31,9 +27,6 @@ interface SettlementSectionProps {
   restraintUnit?: RestraintUnit;
   vendorAssistanceEnabled?: boolean;
   vendorAssistanceValue?: number;
-  onSettlementEnabledChange: (value: boolean) => void;
-  onSettlementValueChange: (value: number) => void;
-  onSettlementTypeChange: (value: SettlementCalculationType) => void;
   onPreSettlementEnabledChange?: (value: boolean) => void;
   onPreSettlementValueChange?: (value: number) => void;
   onRestraintEnabledChange?: (value: boolean) => void;
@@ -44,21 +37,8 @@ interface SettlementSectionProps {
   className?: string;
 }
 
-const SETTLEMENT_OPTIONS: {
-  label: string;
-  value: SettlementCalculationType;
-}[] = [
-  { label: "Working Days from Unconditional", value: "wd_unconditional" },
-  { label: "Working Days from Agreement", value: "wd_agreement" },
-  { label: "Months from Unconditional", value: "months_unconditional" },
-  { label: "Months from Agreement", value: "months_agreement" },
-];
-
 export function SettlementSection({
   mode,
-  settlementEnabled,
-  settlementValue,
-  settlementType,
   preSettlementEnabled,
   preSettlementValue,
   restraintEnabled,
@@ -66,9 +46,6 @@ export function SettlementSection({
   restraintUnit,
   vendorAssistanceEnabled,
   vendorAssistanceValue,
-  onSettlementEnabledChange,
-  onSettlementValueChange,
-  onSettlementTypeChange,
   onPreSettlementEnabledChange,
   onPreSettlementValueChange,
   onRestraintEnabledChange,
@@ -89,75 +66,14 @@ export function SettlementSection({
     >
       <SectionHeader
         icon={<Landmark className="size-5" />}
-        title="Settlement"
+        title="Inspection & Post-Settlement"
         badge={isBusiness ? <Badge variant="secondary">Business</Badge> : null}
-        description="Configure settlement, inspection, vendor assistance, and restraint calculations."
+        description={
+          isBusiness
+            ? "Configure pre-settlement inspection, vendor assistance, and restraint calculations."
+            : "Configure pre-settlement inspection calculations."
+        }
       />
-
-      {/* Settlement Date */}
-      <div className="rounded-2xl border border-border bg-card p-4">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex flex-col gap-0.5">
-            <h3 className="text-sm font-semibold text-foreground">
-              Settlement Date
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Calculate settlement relative to agreement or unconditional date.
-            </p>
-          </div>
-          <Switch
-            checked={settlementEnabled}
-            onCheckedChange={onSettlementEnabledChange}
-            aria-label="Enable settlement date"
-          />
-        </div>
-
-        {settlementEnabled && (
-          <div className="mt-4 grid gap-3 md:grid-cols-[140px_1fr]">
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="settlement-value"
-                className="text-xs font-medium uppercase tracking-wider text-muted-foreground"
-              >
-                Value
-              </label>
-              <Input
-                id="settlement-value"
-                type="number"
-                min={0}
-                value={settlementValue}
-                onChange={(e) =>
-                  onSettlementValueChange(Number(e.target.value))
-                }
-                className="font-mono"
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Calculation Type
-              </span>
-              <Select
-                value={settlementType}
-                onValueChange={(v) =>
-                  onSettlementTypeChange(v as SettlementCalculationType)
-                }
-              >
-                <SelectTrigger aria-label="Settlement calculation type">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {SETTLEMENT_OPTIONS.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-        )}
-      </div>
 
       {/* Pre-Settlement Inspection */}
       <div className="rounded-2xl border border-border bg-card p-4">

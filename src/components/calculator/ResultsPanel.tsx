@@ -123,59 +123,6 @@ export function ResultsPanel({
           <DateResultCard key={result.id} result={result} />
         ))}
       </div>
-
-      {output?.exclusionSummary && (
-        <div className="rounded-2xl border border-border bg-card p-4">
-          <div className="flex flex-col gap-3">
-            <div>
-              <h3 className="text-sm font-semibold text-foreground">
-                Exclusion Summary
-              </h3>
-              <p className="text-xs text-muted-foreground">
-                Days excluded during working day calculations.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-xl border border-border bg-surface p-3">
-                <span className="text-[11px] text-muted-foreground">
-                  Weekends
-                </span>
-                <p className="mt-0.5 font-mono text-lg font-bold text-foreground">
-                  {output.exclusionSummary.weekends}
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-border bg-surface p-3">
-                <span className="text-[11px] text-muted-foreground">
-                  Holidays
-                </span>
-                <p className="mt-0.5 font-mono text-lg font-bold text-foreground">
-                  {output.exclusionSummary.publicHolidays}
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-border bg-surface p-3">
-                <span className="text-[11px] text-muted-foreground">
-                  Anniversary
-                </span>
-                <p className="mt-0.5 font-mono text-lg font-bold text-foreground">
-                  {output.exclusionSummary.regionalAnniversaries}
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-border bg-surface p-3">
-                <span className="text-[11px] text-muted-foreground">
-                  Xmas / LIM
-                </span>
-                <p className="mt-0.5 font-mono text-lg font-bold text-foreground">
-                  {output.exclusionSummary.christmasDays}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

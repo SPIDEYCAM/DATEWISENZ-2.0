@@ -1,7 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   BUSINESS_CONDITIONS,
   PROPERTY_CONDITIONS,
@@ -21,10 +20,6 @@ import { ResultsPanel } from "./ResultsPanel";
 import { SettlementSection } from "./SettlementSection";
 import { SunsetSection } from "./SunsetSection";
 
-const WorkingDaysLog = dynamic(() =>
-  import("./WorkingDaysLog").then((mod) => mod.WorkingDaysLog)
-);
-
 export function CalculatorClient() {
   const {
     input,
@@ -41,7 +36,6 @@ export function CalculatorClient() {
     removeCustomCondition,
     applyCalculatorPreset,
     clearPresetConditions,
-    updateSettlement,
     updatePreSettlement,
     updateSunset,
     updateRestraint,
@@ -51,6 +45,7 @@ export function CalculatorClient() {
   } = useCalculator();
 
   const [activePresetId, setActivePresetId] = useState<string | undefined>();
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   const address =
     input.mode === "property"
@@ -86,7 +81,9 @@ export function CalculatorClient() {
           output={output}
           onSelectAgreementDate={setAgreementDate}
         />
-        <ResultsPanel output={output} loading={loading} />
+        <div ref={resultsRef} className="scroll-mt-4">
+          <ResultsPanel output={output} loading={loading} />
+        </div>
       </div>
     ),
     [input.agreement.agreementDate, input.mode, output, loading, setAgreementDate]
@@ -100,6 +97,16 @@ export function CalculatorClient() {
     }
     setActivePresetId(preset.id);
     applyCalculatorPreset(preset.id);
+  }
+
+  function handleCalculate() {
+    calculate();
+    requestAnimationFrame(() => {
+      resultsRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
   }
 
   return (
@@ -217,9 +224,6 @@ export function CalculatorClient() {
 
       <SettlementSection
         mode={input.mode}
-        settlementEnabled={input.settlement?.enabled || false}
-        settlementValue={input.settlement?.value || 0}
-        settlementType={input.settlement?.type || "wd_unconditional"}
         preSettlementEnabled={input.preSettlement?.enabled || false}
         preSettlementValue={input.preSettlement?.value || 0}
         restraintEnabled={input.restraint?.enabled || false}
@@ -227,9 +231,6 @@ export function CalculatorClient() {
         restraintUnit={input.restraint?.unit || "months"}
         vendorAssistanceEnabled={input.vendorAssistance?.enabled || false}
         vendorAssistanceValue={input.vendorAssistance?.value || 0}
-        onSettlementEnabledChange={(enabled) => updateSettlement({ enabled })}
-        onSettlementValueChange={(value) => updateSettlement({ value })}
-        onSettlementTypeChange={(type) => updateSettlement({ type })}
         onPreSettlementEnabledChange={(enabled) =>
           updatePreSettlement({ enabled })
         }
@@ -256,7 +257,7 @@ export function CalculatorClient() {
 
       <CalculatorActions
         loading={loading}
-        onCalculate={calculate}
+        onCalculate={handleCalculate}
         onReset={() => {
           setActivePresetId(undefined);
           resetCalculator();
@@ -281,10 +282,6 @@ export function CalculatorClient() {
           </p>
         </div>
       </section>
-
-      {output?.workings && output.workings.length > 0 && (
-        <WorkingDaysLog workings={output.workings} className="mt-2" />
-      )}
     </CalculatorShell>
   );
 }
